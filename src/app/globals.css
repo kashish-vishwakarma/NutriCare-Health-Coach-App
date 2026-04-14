@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F4F1EC;
+  --color-surface: #FFFFFF;
+  --color-surface-dark: #1C1F1A;
+  --color-primary: #6B8F6E;
+  --color-primary-dark: #4A6B4D;
+  --color-text-primary: #1C1F1A;
+  --color-text-secondary: #6B7280;
+  --color-text-light: #F9FAFB;
+  --color-accent: #D4A96A;
+  --color-error: #E05252;
+
+  --radius-3xl: 24px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --bg-color: theme('color.background');
+    --fg-color: theme('color.text-primary');
+    --surface-color: theme('color.surface');
+    --border-color: rgba(28, 31, 26, 0.1);
+  }
+
+  .dark {
+    --bg-color: theme('color.surface-dark');
+    --fg-color: theme('color.text-light');
+    --surface-color: #2A2E28;
+    --border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-family: var(--font-inter), sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: color-mix(in srgb, var(--surface-color) 60%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: theme('radius.3xl');
+    box-shadow: theme('boxShadow.sm');
+  }
+
+  .pill-input {
+    border-radius: theme('radius.2xl');
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+  }
+}
